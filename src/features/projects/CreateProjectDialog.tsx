@@ -2,7 +2,7 @@ import { useState, FormEvent } from "react";
 import {
   Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger,
 } from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useCreateProject } from "./useProjects";
@@ -34,7 +34,7 @@ export function CreateProjectDialog() {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger render={<Button><Plus className="mr-2 h-4 w-4" />New Project</Button>} />
+      <DialogTrigger className={buttonVariants()}><Plus className="mr-2 h-4 w-4" />New Project</DialogTrigger>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Create Project</DialogTitle>

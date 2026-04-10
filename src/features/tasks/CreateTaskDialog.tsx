@@ -2,7 +2,7 @@ import { useState, FormEvent } from "react";
 import {
   Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger,
 } from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -53,7 +53,7 @@ export function CreateTaskDialog({ projectId, users }: CreateTaskDialogProps) {
 
   return (
     <Dialog open={open} onOpenChange={(v) => { setOpen(v); if (!v) reset(); }}>
-      <DialogTrigger render={<Button size="sm"><Plus className="mr-1 h-4 w-4" />Add Task</Button>} />
+      <DialogTrigger className={buttonVariants({ size: "sm" })}><Plus className="mr-1 h-4 w-4" />Add Task</DialogTrigger>
       <DialogContent>
         <DialogHeader><DialogTitle>Create Task</DialogTitle></DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-4">
