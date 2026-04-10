@@ -34,6 +34,13 @@ export const taskHandlers = [
     if (!userId) return HttpResponse.json({ error: "unauthorized" }, { status: 401 });
     const task = db.tasks.find((t) => t.id === params.id);
     if (!task) return HttpResponse.json({ error: "not found" }, { status: 404 });
+
+    // Only project owner or task assignee can update
+    const project = db.projects.find((p) => p.id === task.project_id);
+    if (project?.owner_id !== userId && task.assignee_id !== userId) {
+      return HttpResponse.json({ error: "forbidden" }, { status: 403 });
+    }
+
     const body = (await request.json()) as Record<string, unknown>;
     const updatable = ["title", "description", "status", "priority", "assignee_id", "due_date"];
     for (const key of updatable) { if (key in body) (task as unknown as Record<string, unknown>)[key] = body[key]; }
@@ -46,6 +53,14 @@ export const taskHandlers = [
     if (!userId) return HttpResponse.json({ error: "unauthorized" }, { status: 401 });
     const idx = db.tasks.findIndex((t) => t.id === params.id);
     if (idx === -1) return HttpResponse.json({ error: "not found" }, { status: 404 });
+
+    // Only project owner can delete tasks (per spec: "project owner or task creator")
+    const task = db.tasks[idx];
+    const project = db.projects.find((p) => p.id === task.project_id);
+    if (project?.owner_id !== userId) {
+      return HttpResponse.json({ error: "forbidden" }, { status: 403 });
+    }
+
     db.tasks.splice(idx, 1);
     return new HttpResponse(null, { status: 204 });
   }),

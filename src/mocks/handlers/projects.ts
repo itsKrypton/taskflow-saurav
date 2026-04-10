@@ -25,6 +25,13 @@ export const projectHandlers = [
     if (!userId) return HttpResponse.json({ error: "unauthorized" }, { status: 401 });
     const project = db.projects.find((p) => p.id === params.id);
     if (!project) return HttpResponse.json({ error: "not found" }, { status: 404 });
+
+    // Enforce access: user must own the project or have tasks assigned in it
+    const hasTasksInProject = db.tasks.some((t) => t.project_id === project.id && t.assignee_id === userId);
+    if (project.owner_id !== userId && !hasTasksInProject) {
+      return HttpResponse.json({ error: "forbidden" }, { status: 403 });
+    }
+
     const tasks = db.tasks.filter((t) => t.project_id === project.id);
     return HttpResponse.json({ ...project, tasks });
   }),
