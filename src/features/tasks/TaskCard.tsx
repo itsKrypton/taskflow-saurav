@@ -18,20 +18,15 @@ export function TaskCard({ task, users, onClick, isDragging }: TaskCardProps) {
   const assignee = users.find((u) => u.id === task.assignee_id);
   const isOverdue = task.due_date && task.status !== "done" && new Date(task.due_date) < new Date();
 
-  const style = transform
-    ? { transform: `translate(${transform.x}px, ${transform.y}px)` }
-    : undefined;
-
   return (
     <div
       ref={setNodeRef}
-      style={style}
       {...listeners}
       {...attributes}
       onClick={onClick}
       className={`rounded-lg border bg-card p-3 shadow-sm cursor-grab active:cursor-grabbing hover:shadow-md transition-shadow ${
         isDragging ? "opacity-80 shadow-lg" : ""
-      } ${isBeingDragged ? "opacity-30" : ""}`}
+      } ${isBeingDragged ? "opacity-0 h-0 overflow-hidden p-0 border-0" : ""}`}
     >
       <p className="font-medium text-sm mb-2">{task.title}</p>
       <div className="flex items-center gap-2 flex-wrap">
