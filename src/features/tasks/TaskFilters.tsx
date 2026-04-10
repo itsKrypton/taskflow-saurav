@@ -16,7 +16,7 @@ export function TaskFilters({ users, statusFilter, assigneeFilter, onStatusChang
 
   return (
     <div className="flex items-center gap-3 flex-wrap">
-      <Select value={statusFilter} onValueChange={(v) => onStatusChange(v as TaskStatus | "all")}>
+      <Select value={statusFilter} onValueChange={(v) => onStatusChange((v ?? "all") as TaskStatus | "all")}>
         <SelectTrigger className="w-[140px]">
           <SelectValue placeholder="Status" />
         </SelectTrigger>
@@ -28,7 +28,7 @@ export function TaskFilters({ users, statusFilter, assigneeFilter, onStatusChang
         </SelectContent>
       </Select>
 
-      <Select value={assigneeFilter} onValueChange={onAssigneeChange}>
+      <Select value={assigneeFilter} onValueChange={(v) => onAssigneeChange(v ?? "all")}>
         <SelectTrigger className="w-[160px]">
           <SelectValue placeholder="Assignee" />
         </SelectTrigger>

@@ -36,7 +36,7 @@ export const taskHandlers = [
     if (!task) return HttpResponse.json({ error: "not found" }, { status: 404 });
     const body = (await request.json()) as Record<string, unknown>;
     const updatable = ["title", "description", "status", "priority", "assignee_id", "due_date"];
-    for (const key of updatable) { if (key in body) (task as Record<string, unknown>)[key] = body[key]; }
+    for (const key of updatable) { if (key in body) (task as unknown as Record<string, unknown>)[key] = body[key]; }
     task.updated_at = new Date().toISOString();
     return HttpResponse.json(task);
   }),

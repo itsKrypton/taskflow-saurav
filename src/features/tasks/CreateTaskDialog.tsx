@@ -53,9 +53,7 @@ export function CreateTaskDialog({ projectId, users }: CreateTaskDialogProps) {
 
   return (
     <Dialog open={open} onOpenChange={(v) => { setOpen(v); if (!v) reset(); }}>
-      <DialogTrigger asChild>
-        <Button size="sm"><Plus className="mr-1 h-4 w-4" />Add Task</Button>
-      </DialogTrigger>
+      <DialogTrigger render={<Button size="sm"><Plus className="mr-1 h-4 w-4" />Add Task</Button>} />
       <DialogContent>
         <DialogHeader><DialogTitle>Create Task</DialogTitle></DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -71,7 +69,7 @@ export function CreateTaskDialog({ projectId, users }: CreateTaskDialogProps) {
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
               <Label>Priority</Label>
-              <Select value={priority} onValueChange={setPriority}>
+              <Select value={priority} onValueChange={(v) => setPriority(v ?? "medium")}>
                 <SelectTrigger><SelectValue /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="low">Low</SelectItem>
@@ -82,7 +80,7 @@ export function CreateTaskDialog({ projectId, users }: CreateTaskDialogProps) {
             </div>
             <div className="space-y-2">
               <Label>Assignee</Label>
-              <Select value={assigneeId} onValueChange={setAssigneeId}>
+              <Select value={assigneeId} onValueChange={(v) => setAssigneeId(v ?? "none")}>
                 <SelectTrigger><SelectValue /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="none">Unassigned</SelectItem>
