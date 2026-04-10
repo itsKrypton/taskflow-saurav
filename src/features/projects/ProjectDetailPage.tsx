@@ -6,6 +6,8 @@ import { useAuth } from "@/features/auth/AuthContext";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Pencil, Trash2 } from "lucide-react";
 import { toast } from "sonner";
+import { TaskBoard } from "@/features/tasks/TaskBoard";
+import { useUsers } from "@/features/tasks/useTasks";
 
 export function ProjectDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -14,6 +16,7 @@ export function ProjectDetailPage() {
   const { data: project, isLoading, error } = useProject(id!);
   const deleteProject = useDeleteProject();
   const [editOpen, setEditOpen] = useState(false);
+  const { data: usersData } = useUsers();
 
   if (isLoading) {
     return <div className="flex justify-center py-12 text-muted-foreground">Loading project...</div>;
@@ -59,8 +62,7 @@ export function ProjectDetailPage() {
         )}
       </div>
 
-      {/* TaskBoard will be wired in Task 8 */}
-      <div className="text-muted-foreground text-center py-8">Task board coming next...</div>
+      <TaskBoard tasks={project.tasks || []} users={usersData?.users ?? []} projectId={project.id} />
 
       {isOwner && (
         <EditProjectDialog project={project} open={editOpen} onOpenChange={setEditOpen} />
