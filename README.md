@@ -66,30 +66,30 @@ This app mocks the full API spec from Appendix A. All endpoints are intercepted 
 ### Auth
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | `/api/auth/register` | Register with name, email, password. Returns `{ token, user }` |
-| POST | `/api/auth/login` | Login with email, password. Returns `{ token, user }` |
+| POST | `/auth/register` | Register with name, email, password. Returns `{ token, user }` |
+| POST | `/auth/login` | Login with email, password. Returns `{ token, user }` |
 
 ### Projects
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| GET | `/api/projects` | List projects the user owns or has tasks in |
-| POST | `/api/projects` | Create a project |
-| GET | `/api/projects/:id` | Get project with nested tasks |
-| PATCH | `/api/projects/:id` | Update project (owner only) |
-| DELETE | `/api/projects/:id` | Delete project and tasks (owner only) |
+| GET | `/projects` | List projects the user owns or has tasks in |
+| POST | `/projects` | Create a project |
+| GET | `/projects/:id` | Get project with nested tasks |
+| PATCH | `/projects/:id` | Update project (owner only) |
+| DELETE | `/projects/:id` | Delete project and tasks (owner only) |
 
 ### Tasks
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| GET | `/api/projects/:id/tasks` | List tasks (supports `?status=` and `?assignee=` filters) |
-| POST | `/api/projects/:id/tasks` | Create a task |
-| PATCH | `/api/tasks/:id` | Update task fields |
-| DELETE | `/api/tasks/:id` | Delete a task |
+| GET | `/projects/:id/tasks` | List tasks (supports `?status=` and `?assignee=` filters) |
+| POST | `/projects/:id/tasks` | Create a task |
+| PATCH | `/tasks/:id` | Update task fields |
+| DELETE | `/tasks/:id` | Delete a task |
 
 ### Users
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| GET | `/api/users` | List all users (for assignee dropdown) |
+| GET | `/users` | List all users (for assignee dropdown) |
 
 ### Error Responses
 - `400` — `{ "error": "validation failed", "fields": { ... } }`

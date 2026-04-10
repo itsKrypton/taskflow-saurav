@@ -2,7 +2,7 @@ import { http, HttpResponse } from "msw";
 import { db, generateToken } from "../data";
 
 export const authHandlers = [
-  http.post("/api/auth/register", async ({ request }) => {
+  http.post("/auth/register", async ({ request }) => {
     const body = (await request.json()) as { name?: string; email?: string; password?: string };
     const fields: Record<string, string> = {};
     if (!body.name) fields.name = "is required";
@@ -18,7 +18,7 @@ export const authHandlers = [
     return HttpResponse.json({ token, user: safeUser }, { status: 201 });
   }),
 
-  http.post("/api/auth/login", async ({ request }) => {
+  http.post("/auth/login", async ({ request }) => {
     const body = (await request.json()) as { email?: string; password?: string };
     const fields: Record<string, string> = {};
     if (!body.email) fields.email = "is required";

@@ -1,6 +1,6 @@
 import { User, Project, ProjectWithTasks, Task } from "./types";
 
-const API_BASE = "/api";
+const API_BASE = "";
 
 class ApiClient {
   private getToken(): string | null {
