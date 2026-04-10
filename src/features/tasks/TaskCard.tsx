@@ -55,7 +55,7 @@ export function TaskCard({ task, users, onClick }: TaskCardProps) {
       {...listeners}
       {...attributes}
       onClick={isDragging ? undefined : onClick}
-      style={isDragging ? { opacity: 0, height: 0, overflow: "hidden", padding: 0, margin: 0, border: "none" } : { touchAction: "none" }}
+      style={isDragging ? { opacity: 0, height: 0, overflow: "hidden", padding: 0, margin: 0, border: "none" } : undefined}
       className={isDragging ? "" : "cursor-grab active:cursor-grabbing"}
     >
       {!isDragging && <TaskCardContent task={task} users={users} className="hover:shadow-md transition-shadow" />}
