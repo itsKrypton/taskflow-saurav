@@ -121,7 +121,7 @@ export function TaskBoard({ tasks, users, projectId }: TaskBoardProps) {
 
         <DragOverlay dropAnimation={null}>
           {activeTask && (
-            <TaskCardContent task={activeTask} users={users} className="shadow-lg opacity-90" />
+            <TaskCardContent task={activeTask} users={users} className="shadow-xl ring-2 ring-primary/30 scale-105 opacity-95" />
           )}
         </DragOverlay>
       </DndContext>
