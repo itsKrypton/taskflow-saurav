@@ -14,7 +14,7 @@ export const authHandlers = [
     const user = { id: crypto.randomUUID(), name: body.name!, email: body.email!, password: body.password!, created_at: new Date().toISOString() };
     db.users.push(user);
     const token = generateToken(user.id, user.email);
-    const { password: _, ...safeUser } = user;
+    const { password: _pw, ...safeUser } = user;
     return HttpResponse.json({ token, user: safeUser }, { status: 201 });
   }),
 
@@ -29,7 +29,7 @@ export const authHandlers = [
     if (!user) return HttpResponse.json({ error: "unauthorized" }, { status: 401 });
 
     const token = generateToken(user.id, user.email);
-    const { password: _, ...safeUser } = user;
+    const { password: _pw, ...safeUser } = user;
     return HttpResponse.json({ token, user: safeUser }, { status: 200 });
   }),
 ];

@@ -1,4 +1,4 @@
-import { useState, FormEvent } from "react";
+import { useState, useEffect, FormEvent } from "react";
 import {
   Dialog, DialogContent, DialogHeader, DialogTitle,
 } from "@/components/ui/dialog";
@@ -19,6 +19,11 @@ export function EditProjectDialog({ project, open, onOpenChange }: EditProjectDi
   const [name, setName] = useState(project.name);
   const [description, setDescription] = useState(project.description);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    setName(project.name);
+    setDescription(project.description);
+  }, [project]);
   const updateProject = useUpdateProject();
 
   const handleSubmit = async (e: FormEvent) => {
