@@ -23,14 +23,14 @@ A task management application built as a frontend-only submission for the TaskFl
 
 **Tradeoffs:**
 - The mock API stores data in-memory (resets on page refresh). This is intentional — it demonstrates the API contract without needing a real database.
-- The user list for task assignment is fetched via a `GET /api/users` endpoint in the mock layer. In a real app, this might be scoped to project members.
+- The user list for task assignment is fetched via a `GET /users` endpoint in the mock layer. In a real app, this might be scoped to project members.
 - No automated tests included. For a production app I'd add Vitest for unit tests and Playwright for E2E flows.
 
 ## Running Locally
 
 ```bash
-git clone <repo-url>
-cd taskflow
+git clone https://github.com/itsKrypton/taskflow-saurav.git
+cd taskflow-saurav
 cp .env.example .env
 docker compose up --build
 ```
