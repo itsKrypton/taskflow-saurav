@@ -166,7 +166,7 @@ This ensures: the evaluator logs in as `test@example.com` and immediately sees p
 - **CreateTaskDialog** — form for new task: title (required), description, priority, assignee, due date
 - **StatusBadge** — color-coded: todo (gray), in_progress (blue), done (green)
 - **PriorityBadge** — color-coded: low (gray), medium (yellow), high (red)
-- **TaskFilters** — filter bar above the Kanban board: status dropdown, assignee dropdown. Filters apply across all columns (or highlights/hides cards).
+- **TaskFilters** — filter bar above the Kanban board: status dropdown, assignee dropdown. Filters hide non-matching cards (simple show/hide, not highlight).
 
 ### Shared
 - **Toast** — shadcn Sonner for action feedback (created, updated, deleted, errors)
@@ -230,7 +230,7 @@ Validation runs on blur and on submit. Inline field errors displayed below each 
 
 **Kanban board responsive behavior:**
 - Desktop (>=1024px): 3 columns side by side
-- Mobile (<1024px): horizontal scroll or vertically stacked columns with tab switching
+- Mobile (<1024px): vertically stacked columns (all three visible, scrollable)
 
 **Project list:**
 - Desktop: 3-column card grid
@@ -366,7 +366,7 @@ Single `docker compose up` builds and serves the app on `http://localhost:3000`.
 - Real password hashing (mock stores plaintext, irrelevant for frontend)
 - WebSocket/SSE real-time updates (requires backend support)
 - User profile/settings page (not in spec)
-- Project member management (assign from existing seed users)
+- Project member management (assignee dropdown shows all users from the in-memory store — simple and sufficient for mock scope)
 - Pagination (data set is small)
 - Unit/integration tests (not required for frontend role, but would mention in "more time" section)
 
