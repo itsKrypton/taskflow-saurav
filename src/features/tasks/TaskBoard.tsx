@@ -18,7 +18,7 @@ import {
   useSensors,
   closestCorners,
 } from "@dnd-kit/core";
-import { TaskCard } from "./TaskCard";
+import { TaskCardContent } from "./TaskCard";
 
 const STATUSES: TaskStatus[] = ["todo", "in_progress", "done"];
 
@@ -119,9 +119,9 @@ export function TaskBoard({ tasks, users, projectId }: TaskBoardProps) {
           ))}
         </div>
 
-        <DragOverlay>
+        <DragOverlay dropAnimation={null}>
           {activeTask && (
-            <TaskCard task={activeTask} users={users} onClick={() => {}} isDragging />
+            <TaskCardContent task={activeTask} users={users} className="shadow-lg opacity-90 rotate-[2deg]" />
           )}
         </DragOverlay>
       </DndContext>
