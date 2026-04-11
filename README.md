@@ -23,14 +23,14 @@ A task management application built as a frontend-only submission for the TaskFl
 
 **Tradeoffs:**
 - The mock API stores data in-memory (resets on page refresh). This is intentional — it demonstrates the API contract without needing a real database.
-- The user list for task assignment is fetched via a `GET /api/users` endpoint in the mock layer. In a real app, this might be scoped to project members.
+- The user list for task assignment is fetched via a `GET /users` endpoint in the mock layer. In a real app, this might be scoped to project members.
 - No automated tests included. For a production app I'd add Vitest for unit tests and Playwright for E2E flows.
 
 ## Running Locally
 
 ```bash
-git clone <repo-url>
-cd taskflow
+git clone https://github.com/itsKrypton/taskflow-saurav.git
+cd taskflow-saurav
 cp .env.example .env
 docker compose up --build
 ```
@@ -66,30 +66,30 @@ This app mocks the full API spec from Appendix A. All endpoints are intercepted 
 ### Auth
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | `/api/auth/register` | Register with name, email, password. Returns `{ token, user }` |
-| POST | `/api/auth/login` | Login with email, password. Returns `{ token, user }` |
+| POST | `/auth/register` | Register with name, email, password. Returns `{ token, user }` |
+| POST | `/auth/login` | Login with email, password. Returns `{ token, user }` |
 
 ### Projects
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| GET | `/api/projects` | List projects the user owns or has tasks in |
-| POST | `/api/projects` | Create a project |
-| GET | `/api/projects/:id` | Get project with nested tasks |
-| PATCH | `/api/projects/:id` | Update project (owner only) |
-| DELETE | `/api/projects/:id` | Delete project and tasks (owner only) |
+| GET | `/projects` | List projects the user owns or has tasks in |
+| POST | `/projects` | Create a project |
+| GET | `/projects/:id` | Get project with nested tasks |
+| PATCH | `/projects/:id` | Update project (owner only) |
+| DELETE | `/projects/:id` | Delete project and tasks (owner only) |
 
 ### Tasks
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| GET | `/api/projects/:id/tasks` | List tasks (supports `?status=` and `?assignee=` filters) |
-| POST | `/api/projects/:id/tasks` | Create a task |
-| PATCH | `/api/tasks/:id` | Update task fields |
-| DELETE | `/api/tasks/:id` | Delete a task |
+| GET | `/projects/:id/tasks` | List tasks (supports `?status=` and `?assignee=` filters) |
+| POST | `/projects/:id/tasks` | Create a task |
+| PATCH | `/tasks/:id` | Update task fields |
+| DELETE | `/tasks/:id` | Delete a task |
 
 ### Users
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| GET | `/api/users` | List all users (for assignee dropdown) |
+| GET | `/users` | List all users (for assignee dropdown) |
 
 ### Error Responses
 - `400` — `{ "error": "validation failed", "fields": { ... } }`

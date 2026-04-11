@@ -12,12 +12,13 @@ import {
   DragEndEvent,
   DragOverlay,
   DragStartEvent,
-  PointerSensor,
+  MouseSensor,
+  TouchSensor,
   useSensor,
   useSensors,
   closestCorners,
 } from "@dnd-kit/core";
-import { TaskCard } from "./TaskCard";
+import { TaskCardContent } from "./TaskCard";
 
 const STATUSES: TaskStatus[] = ["todo", "in_progress", "done"];
 
@@ -36,7 +37,8 @@ export function TaskBoard({ tasks, users, projectId }: TaskBoardProps) {
   const queryClient = useQueryClient();
 
   const sensors = useSensors(
-    useSensor(PointerSensor, { activationConstraint: { distance: 5 } })
+    useSensor(MouseSensor, { activationConstraint: { distance: 5 } }),
+    useSensor(TouchSensor, { activationConstraint: { delay: 300, tolerance: 10 } })
   );
 
   const filteredTasks = tasks.filter((t) => {
@@ -117,9 +119,9 @@ export function TaskBoard({ tasks, users, projectId }: TaskBoardProps) {
           ))}
         </div>
 
-        <DragOverlay>
+        <DragOverlay dropAnimation={null}>
           {activeTask && (
-            <TaskCard task={activeTask} users={users} onClick={() => {}} isDragging />
+            <TaskCardContent task={activeTask} users={users} className="shadow-xl ring-2 ring-primary/30 scale-105 opacity-95" />
           )}
         </DragOverlay>
       </DndContext>

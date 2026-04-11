@@ -5,11 +5,14 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/ui/select";
 import { useUpdateTask, useDeleteTask } from "./useTasks";
 import { Task, User } from "@/lib/types";
 import { toast } from "sonner";
 import { Trash2 } from "lucide-react";
+
+const STATUS_LABELS: Record<string, string> = { todo: "Todo", in_progress: "In Progress", done: "Done" };
+const PRIORITY_LABELS: Record<string, string> = { low: "Low", medium: "Medium", high: "High" };
 
 interface TaskDetailDialogProps {
   task: Task | null;
@@ -28,6 +31,10 @@ export function TaskDetailDialog({ task, users, projectId, open, onOpenChange }:
   const [dueDate, setDueDate] = useState("");
   const updateTask = useUpdateTask(projectId);
   const deleteTask = useDeleteTask(projectId);
+
+  const assigneeLabel = assigneeId === "none"
+    ? "Unassigned"
+    : users.find((u) => u.id === assigneeId)?.name ?? "Unknown";
 
   useEffect(() => {
     if (task) {
@@ -90,7 +97,7 @@ export function TaskDetailDialog({ task, users, projectId, open, onOpenChange }:
             <div className="space-y-2">
               <Label>Status</Label>
               <Select value={status} onValueChange={(v) => setStatus(v ?? "todo")}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectTrigger><span>{STATUS_LABELS[status]}</span></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="todo">Todo</SelectItem>
                   <SelectItem value="in_progress">In Progress</SelectItem>
@@ -101,7 +108,7 @@ export function TaskDetailDialog({ task, users, projectId, open, onOpenChange }:
             <div className="space-y-2">
               <Label>Priority</Label>
               <Select value={priority} onValueChange={(v) => setPriority(v ?? "medium")}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectTrigger><span>{PRIORITY_LABELS[priority]}</span></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="low">Low</SelectItem>
                   <SelectItem value="medium">Medium</SelectItem>
@@ -114,7 +121,7 @@ export function TaskDetailDialog({ task, users, projectId, open, onOpenChange }:
             <div className="space-y-2">
               <Label>Assignee</Label>
               <Select value={assigneeId} onValueChange={(v) => setAssigneeId(v ?? "none")}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectTrigger><span className="truncate">{assigneeLabel}</span></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="none">Unassigned</SelectItem>
                   {users.map((u) => <SelectItem key={u.id} value={u.id}>{u.name}</SelectItem>)}

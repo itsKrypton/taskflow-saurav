@@ -1,7 +1,14 @@
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/ui/select";
 import { User, TaskStatus } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { X } from "lucide-react";
+
+const STATUS_LABELS: Record<string, string> = {
+  all: "All Statuses",
+  todo: "Todo",
+  in_progress: "In Progress",
+  done: "Done",
+};
 
 interface TaskFiltersProps {
   users: User[];
@@ -13,12 +20,15 @@ interface TaskFiltersProps {
 
 export function TaskFilters({ users, statusFilter, assigneeFilter, onStatusChange, onAssigneeChange }: TaskFiltersProps) {
   const hasFilters = statusFilter !== "all" || assigneeFilter !== "all";
+  const assigneeLabel = assigneeFilter === "all"
+    ? "All Assignees"
+    : users.find((u) => u.id === assigneeFilter)?.name ?? "Unknown";
 
   return (
     <div className="flex items-center gap-3 flex-wrap">
       <Select value={statusFilter} onValueChange={(v) => onStatusChange((v ?? "all") as TaskStatus | "all")}>
-        <SelectTrigger className="w-[140px]">
-          <SelectValue placeholder="Status" />
+        <SelectTrigger className="w-[150px]">
+          <span className="truncate">{STATUS_LABELS[statusFilter]}</span>
         </SelectTrigger>
         <SelectContent>
           <SelectItem value="all">All Statuses</SelectItem>
@@ -29,8 +39,8 @@ export function TaskFilters({ users, statusFilter, assigneeFilter, onStatusChang
       </Select>
 
       <Select value={assigneeFilter} onValueChange={(v) => onAssigneeChange(v ?? "all")}>
-        <SelectTrigger className="w-[160px]">
-          <SelectValue placeholder="Assignee" />
+        <SelectTrigger className="w-[170px]">
+          <span className="truncate">{assigneeLabel}</span>
         </SelectTrigger>
         <SelectContent>
           <SelectItem value="all">All Assignees</SelectItem>

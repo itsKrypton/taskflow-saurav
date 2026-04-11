@@ -8,6 +8,7 @@ import { RegisterPage } from "@/features/auth/RegisterPage";
 import { ProjectListPage } from "@/features/projects/ProjectListPage";
 import { ProjectDetailPage } from "@/features/projects/ProjectDetailPage";
 import { Toaster } from "sonner";
+import { useTheme } from "@/lib/useTheme";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -16,6 +17,9 @@ const queryClient = new QueryClient({
 });
 
 function App() {
+  // Initialize theme on app mount — ensures dark mode works on all pages including login
+  useTheme();
+
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>

@@ -2,7 +2,7 @@ import { http, HttpResponse } from "msw";
 import { db, getUserIdFromToken } from "../data";
 
 export const taskHandlers = [
-  http.get("/api/projects/:id/tasks", ({ request, params }) => {
+  http.get("/projects/:id/tasks", ({ request, params }) => {
     const userId = getUserIdFromToken(request.headers.get("Authorization"));
     if (!userId) return HttpResponse.json({ error: "unauthorized" }, { status: 401 });
     const project = db.projects.find((p) => p.id === params.id);
@@ -16,7 +16,7 @@ export const taskHandlers = [
     return HttpResponse.json({ tasks });
   }),
 
-  http.post("/api/projects/:id/tasks", async ({ request, params }) => {
+  http.post("/projects/:id/tasks", async ({ request, params }) => {
     const userId = getUserIdFromToken(request.headers.get("Authorization"));
     if (!userId) return HttpResponse.json({ error: "unauthorized" }, { status: 401 });
     const project = db.projects.find((p) => p.id === params.id);
@@ -29,7 +29,7 @@ export const taskHandlers = [
     return HttpResponse.json(task, { status: 201 });
   }),
 
-  http.patch("/api/tasks/:id", async ({ request, params }) => {
+  http.patch("/tasks/:id", async ({ request, params }) => {
     const userId = getUserIdFromToken(request.headers.get("Authorization"));
     if (!userId) return HttpResponse.json({ error: "unauthorized" }, { status: 401 });
     const task = db.tasks.find((t) => t.id === params.id);
@@ -48,7 +48,7 @@ export const taskHandlers = [
     return HttpResponse.json(task);
   }),
 
-  http.delete("/api/tasks/:id", ({ request, params }) => {
+  http.delete("/tasks/:id", ({ request, params }) => {
     const userId = getUserIdFromToken(request.headers.get("Authorization"));
     if (!userId) return HttpResponse.json({ error: "unauthorized" }, { status: 401 });
     const idx = db.tasks.findIndex((t) => t.id === params.id);

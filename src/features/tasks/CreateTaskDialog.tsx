@@ -5,11 +5,13 @@ import {
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/ui/select";
 import { useCreateTask } from "./useTasks";
 import { User } from "@/lib/types";
 import { toast } from "sonner";
 import { Plus } from "lucide-react";
+
+const PRIORITY_LABELS: Record<string, string> = { low: "Low", medium: "Medium", high: "High" };
 
 interface CreateTaskDialogProps {
   projectId: string;
@@ -25,6 +27,10 @@ export function CreateTaskDialog({ projectId, users }: CreateTaskDialogProps) {
   const [dueDate, setDueDate] = useState("");
   const [error, setError] = useState("");
   const createTask = useCreateTask(projectId);
+
+  const assigneeLabel = assigneeId === "none"
+    ? "Unassigned"
+    : users.find((u) => u.id === assigneeId)?.name ?? "Unknown";
 
   const reset = () => {
     setTitle(""); setDescription(""); setPriority("medium");
@@ -70,7 +76,7 @@ export function CreateTaskDialog({ projectId, users }: CreateTaskDialogProps) {
             <div className="space-y-2">
               <Label>Priority</Label>
               <Select value={priority} onValueChange={(v) => setPriority(v ?? "medium")}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectTrigger><span>{PRIORITY_LABELS[priority]}</span></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="low">Low</SelectItem>
                   <SelectItem value="medium">Medium</SelectItem>
@@ -81,7 +87,7 @@ export function CreateTaskDialog({ projectId, users }: CreateTaskDialogProps) {
             <div className="space-y-2">
               <Label>Assignee</Label>
               <Select value={assigneeId} onValueChange={(v) => setAssigneeId(v ?? "none")}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectTrigger><span className="truncate">{assigneeLabel}</span></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="none">Unassigned</SelectItem>
                   {users.map((u) => <SelectItem key={u.id} value={u.id}>{u.name}</SelectItem>)}

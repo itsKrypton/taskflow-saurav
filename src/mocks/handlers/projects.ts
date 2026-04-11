@@ -2,7 +2,7 @@ import { http, HttpResponse } from "msw";
 import { db, getUserIdFromToken } from "../data";
 
 export const projectHandlers = [
-  http.get("/api/projects", ({ request }) => {
+  http.get("/projects", ({ request }) => {
     const userId = getUserIdFromToken(request.headers.get("Authorization"));
     if (!userId) return HttpResponse.json({ error: "unauthorized" }, { status: 401 });
     const projectsWithTasks = new Set(db.tasks.filter((t) => t.assignee_id === userId).map((t) => t.project_id));
@@ -10,7 +10,7 @@ export const projectHandlers = [
     return HttpResponse.json({ projects });
   }),
 
-  http.post("/api/projects", async ({ request }) => {
+  http.post("/projects", async ({ request }) => {
     const userId = getUserIdFromToken(request.headers.get("Authorization"));
     if (!userId) return HttpResponse.json({ error: "unauthorized" }, { status: 401 });
     const body = (await request.json()) as { name?: string; description?: string };
@@ -20,7 +20,7 @@ export const projectHandlers = [
     return HttpResponse.json(project, { status: 201 });
   }),
 
-  http.get("/api/projects/:id", ({ request, params }) => {
+  http.get("/projects/:id", ({ request, params }) => {
     const userId = getUserIdFromToken(request.headers.get("Authorization"));
     if (!userId) return HttpResponse.json({ error: "unauthorized" }, { status: 401 });
     const project = db.projects.find((p) => p.id === params.id);
@@ -36,7 +36,7 @@ export const projectHandlers = [
     return HttpResponse.json({ ...project, tasks });
   }),
 
-  http.patch("/api/projects/:id", async ({ request, params }) => {
+  http.patch("/projects/:id", async ({ request, params }) => {
     const userId = getUserIdFromToken(request.headers.get("Authorization"));
     if (!userId) return HttpResponse.json({ error: "unauthorized" }, { status: 401 });
     const project = db.projects.find((p) => p.id === params.id);
@@ -48,7 +48,7 @@ export const projectHandlers = [
     return HttpResponse.json(project);
   }),
 
-  http.delete("/api/projects/:id", ({ request, params }) => {
+  http.delete("/projects/:id", ({ request, params }) => {
     const userId = getUserIdFromToken(request.headers.get("Authorization"));
     if (!userId) return HttpResponse.json({ error: "unauthorized" }, { status: 401 });
     const idx = db.projects.findIndex((p) => p.id === params.id);

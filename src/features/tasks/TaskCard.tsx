@@ -1,37 +1,22 @@
 import { Task, User } from "@/lib/types";
 import { PriorityBadge } from "./PriorityBadge";
-import { Calendar, UserCircle } from "lucide-react";
+import { AlertTriangle, Calendar, UserCircle } from "lucide-react";
 import { formatDate } from "@/lib/utils";
 import { useDraggable } from "@dnd-kit/core";
 
-interface TaskCardProps {
+interface TaskCardContentProps {
   task: Task;
   users: User[];
-  onClick: () => void;
-  isDragging?: boolean;
+  className?: string;
 }
 
-export function TaskCard({ task, users, onClick, isDragging }: TaskCardProps) {
-  const { attributes, listeners, setNodeRef, transform } = useDraggable({
-    id: task.id,
-  });
+/** Pure visual card — no drag logic. Used by both TaskCard and DragOverlay. */
+export function TaskCardContent({ task, users, className = "" }: TaskCardContentProps) {
   const assignee = users.find((u) => u.id === task.assignee_id);
-
-  const style = transform
-    ? { transform: `translate(${transform.x}px, ${transform.y}px)` }
-    : undefined;
+  const isOverdue = task.due_date && task.status !== "done" && new Date(task.due_date) < new Date();
 
   return (
-    <div
-      ref={setNodeRef}
-      style={style}
-      {...listeners}
-      {...attributes}
-      onClick={onClick}
-      className={`rounded-lg border bg-card p-3 shadow-sm cursor-grab active:cursor-grabbing hover:shadow-md transition-shadow ${
-        isDragging ? "opacity-80 shadow-lg" : ""
-      }`}
-    >
+    <div className={`rounded-lg border bg-card p-3 shadow-sm ${className}`}>
       <p className="font-medium text-sm mb-2">{task.title}</p>
       <div className="flex items-center gap-2 flex-wrap">
         <PriorityBadge priority={task.priority} />
@@ -41,11 +26,39 @@ export function TaskCard({ task, users, onClick, isDragging }: TaskCardProps) {
           </span>
         )}
         {task.due_date && (
-          <span className="flex items-center gap-1 text-xs text-muted-foreground">
-            <Calendar className="h-3 w-3" /> {formatDate(task.due_date)}
+          <span className={`flex items-center gap-1 text-xs ${isOverdue ? "text-red-500 font-medium" : "text-muted-foreground"}`}>
+            {isOverdue ? <AlertTriangle className="h-3 w-3" /> : <Calendar className="h-3 w-3" />}
+            {formatDate(task.due_date)}
+            {isOverdue && <span className="text-[10px]">Overdue</span>}
           </span>
         )}
       </div>
+    </div>
+  );
+}
+
+interface TaskCardProps {
+  task: Task;
+  users: User[];
+  onClick: () => void;
+}
+
+/** Draggable wrapper around TaskCardContent. Used inside TaskColumn. */
+export function TaskCard({ task, users, onClick }: TaskCardProps) {
+  const { attributes, listeners, setNodeRef, isDragging } = useDraggable({
+    id: task.id,
+  });
+
+  return (
+    <div
+      ref={setNodeRef}
+      {...listeners}
+      {...attributes}
+      onClick={isDragging ? undefined : onClick}
+      style={isDragging ? { opacity: 0, height: 0, overflow: "hidden", padding: 0, margin: 0, border: "none" } : undefined}
+      className={isDragging ? "" : "cursor-grab active:cursor-grabbing"}
+    >
+      {!isDragging && <TaskCardContent task={task} users={users} className="hover:shadow-md transition-shadow" />}
     </div>
   );
 }
